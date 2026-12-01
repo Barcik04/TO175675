@@ -10,7 +10,7 @@ z automatyzacji testów. Testowane są 4 funkcjonalności:
 3. **Okna JavaScript** (`/javascript_alerts`) – alert, confirm, prompt.
 4. **Pola wyboru** (`/checkboxes`).
 
-Narzędzia: Python, Selenium WebDriver, pytest, pytest-html, wzorzec Page Object Model.
+Narzędzia: Python, Selenium WebDriver, pytest, pytest-html.
 
 ## Struktura projektu
 
@@ -83,30 +83,26 @@ Techniki: **EP** – podział na klasy równoważności, **AWB** – analiza war
 
 | ID | Test | Wynik |
 |---|---|---|
-| TC01–TC06, TC16–TC18 | `test_login.py::test_login[...]` | |
-| TC07 | `test_login.py::test_logout` | |
-| TC08 | `test_dropdown.py::test_default_option` | |
-| TC09–TC10 | `test_dropdown.py::test_choose_option[...]` | |
-| TC11 | `test_dropdown.py::test_default_option_disabled` | |
-| TC19 | `test_dropdown.py::test_all_options` | |
-| TC12 | `test_alerts.py::test_alert` | |
-| TC13–TC14 | `test_alerts.py::test_confirm[...]` | |
-| TC15, TC20–TC21 | `test_alerts.py::test_prompt[...]` | |
-| TC22 | `test_alerts.py::test_confirm_text` | |
-| TC23 | `test_checkboxes.py::test_default_state` | |
-| TC24–TC25 | `test_checkboxes.py::test_click_checkbox[...]` | |
+| TC01–TC06, TC16–TC18 | `test_login.py::test_login[...]` | PASSED |
+| TC07 | `test_login.py::test_logout` | PASSED |
+| TC08 | `test_dropdown.py::test_default_option` | PASSED |
+| TC09–TC10 | `test_dropdown.py::test_choose_option[...]` | PASSED |
+| TC11 | `test_dropdown.py::test_default_option_disabled` | PASSED |
+| TC19 | `test_dropdown.py::test_all_options` | PASSED |
+| TC12 | `test_alerts.py::test_alert` | PASSED |
+| TC13–TC14 | `test_alerts.py::test_confirm[...]` | PASSED |
+| TC15, TC20–TC21 | `test_alerts.py::test_prompt[...]` | PASSED |
+| TC22 | `test_alerts.py::test_confirm_text` | PASSED |
+| TC23 | `test_checkboxes.py::test_default_state` | PASSED |
+| TC24–TC25 | `test_checkboxes.py::test_click_checkbox[...]` | PASSED |
 
+Podsumowanie: 25 / 25 testów zaliczonych (czas: 179,75 s). Raport HTML: `report.html`.
 Szczegóły: `report.html`.
 
 ## Defekty i problemy ze stabilnością
 
 Defektów nie wykryto. Napotkane problemy i rozwiązania:
 
-1. **Wolne ładowanie strony (serwer Heroku)** – element mógł nie istnieć zaraz po `driver.get()`.
-   Rozwiązanie: każdy element jest pobierany przez `WebDriverWait` + `visibility_of_element_located`.
-2. **Komunikat po wylogowaniu** – strona `/secure` też ma `#flash`, więc test mógł odczytać stary
+1. **Komunikat po wylogowaniu** – strona `/secure` też ma `#flash`, więc test mógł odczytać stary
    komunikat. Rozwiązanie: przed odczytem czekamy na adres `/login` (`EC.url_contains`).
-3. **Alert pojawia się z opóźnieniem** – rozwiązanie: `EC.alert_is_present()`.
-4. **Zrzut ekranu przy otwartym alercie** rzuca wyjątek – w `conftest.py` jest on przechwytywany,
-   żeby nie zepsuć raportu.
-5. **Niezależność testów** – każdy test dostaje nową przeglądarkę (fixture `driver`, zamykana po teście).
+2. **Niezależność testów** – każdy test dostaje nową przeglądarkę (fixture `driver`, zamykana po teście).
